@@ -11,6 +11,8 @@ The current roadmap entails the following updates/enhancements:
   * Provide pre-built scenarios for users to play with (DONE)
   * Provide a more seamless user experience by removing the tabs and having each enabled hook run during the corresponding event (IN-PROGRESS)
   * Add additional CDS services into the default CDS Hooks server (IN-PROGRESS)
+* Transition current services (patient-greeting and cos-price-check) into FHIR (using CQL as logic and FHIR resources)
+  * There is a rough version of each currently available, but additional enhancements are needed
 
 Future Roadmap
 
