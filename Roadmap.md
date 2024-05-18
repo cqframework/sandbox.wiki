@@ -12,7 +12,9 @@ The current roadmap entails the following updates/enhancements:
     * Provide a query selector for service selection (IN-PROGRESS)
   * Provide a more seamless user experience by removing the tabs and having each enabled hook run during the corresponding event (IN-PROGRESS)
   * Add additional CDS services into the default CDS Hooks server (IN-PROGRESS)
-* Transition current services (patient-greeting and cos-price-check) into FHIR (using CQL as logic and FHIR resources)
+* Update the dependencies and address security vulnerabilities (IN-PROGRESS)
+  * Current audit is in progress
+* Transition current default services (patient-greeting and cos-price-check) to use CQL as logic and FHIR resources (IN-PROGRESS)
   * There is a rough version of each currently available, but additional enhancements are needed
 
 Future Roadmap
@@ -21,10 +23,11 @@ Future Roadmap
   * Next up are recommendations 7, 11, and 12
 * Better enable users to construct custom scenarios
   * Enable users to easily create and load FHIR resources to a FHIR endpoint
-* Update the UI components to use Bootstrap
+  * Either update the query selectors in the URL or provide a way to copy a link that includes the parameters in the current view
+* Migrate the UI components to Bootstrap
   * Current Terra components have limitations
-* Update the dependencies and address security vulnerabilities 
-  * Current audit is in progress
+* Support module-configuration Library resources for all supported hooks (This is currently used in recommendation 10 - note the request in the developer pane)
+  * Sandbox will not generate the prefetch for services that define a module-configuration Library
 
 
 
