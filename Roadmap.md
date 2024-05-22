@@ -2,7 +2,7 @@ The purpose of this fork of the CDS Hooks Sandbox is to provide a staging enviro
 
 The deployment of this sandbox is available at the following URL: https://cdshooks-sandbox.org
 
-The current roadmap entails the following updates/enhancements:
+The current roadmap includes the following updates/enhancements:
 
 * Add support for the order-sign hook (DONE)
 * Add recommendation 10 from the [2022 CDC Clinical Practice Guideline for Prescribing Opioids Implementation Guide](https://build.fhir.org/ig/cqframework/opioid-cds-r4/) (DONE)
