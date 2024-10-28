@@ -22,17 +22,29 @@ When you access the [CDS Hooks Sandbox](https://cdshooks-sandbox.org/), you’ll
 
 > **Note:** The `patient-view` hook is commonly used to offer patient-specific recommendations when opening a patient's chart.
 
+### Example
+
+**TODO**
+
 ## 4. Invoking `order-select`
 1. Navigate to the **`Rx View`** tab to simulate selecting orders (e.g., medications or tests) for a patient.
 2. The **Hook Panel** will display any responses, such as recommendations or alerts related to the selected orders.
 
 > **Note:** The `order-select` hook provides real-time decision support based on the orders being chosen by the clinician.
 
+### Example
+
+**TODO**
+
 ## 5. Invoking `order-sign`
 1. Navigate to the **`Rx Sign`** tab to simulate finalizing or signing an order for a patient.
 2. View any decision support recommendations or warnings in the **Hook Panel** before completing the order.
 
 > **Note:** The `order-sign` hook is used to offer relevant guidance just before the order is finalized.
+
+### Example
+
+**TODO**
 
 ## 6. Changing the Patient
 1. Select the **Change Patient** option from the settings menu (⚙️ icon at the top right).
