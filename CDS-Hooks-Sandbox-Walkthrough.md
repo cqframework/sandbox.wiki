@@ -84,7 +84,7 @@ When you access the [CDS Hooks Sandbox](https://cdshooks-sandbox.org/), you’ll
 5. Click the `Sign Order` button.
 6. View the results. You should see something like the following:
 
-<img width="818" alt="Screenshot 2024-11-06 at 12 13 53 PM" src="https://github.com/user-attachments/assets/b9285847-f79c-4e4a-9ff0-4463eaa0b064">
+<img width="817" alt="Screenshot 2024-11-06 at 12 21 44 PM" src="https://github.com/user-attachments/assets/e54faa58-aba8-45a5-89ae-1504d5645b6e">
 
 ## 6. Changing the Patient
 1. Select the **Change Patient** option from the settings menu (⚙️ icon at the top right).
