@@ -22,9 +22,16 @@ When you access the [CDS Hooks Sandbox](https://cdshooks-sandbox.org/), you’ll
 
 > **Note:** The `patient-view` hook is commonly used to offer patient-specific recommendations when opening a patient's chart.
 
-### Example
+### Patient Greeting Scenario
 
-**TODO**
+1. Navigate to the **`Patient View`** tab.
+2. Select the patient-greeting service (`https://sandbox-services.cds-hooks.org/cds-services/patient-greeting`) from the `select a service` dropdown located in the developer panel.
+3. View the results for the current patient. You should see something like the following:
+
+![Screenshot 2024-11-06 at 10 34 06 AM](https://github.com/user-attachments/assets/d00f4a2d-2148-4fa0-bc4a-70c7ba477f76)
+
+4. Change the patient (follow the instructions listed in section [6. Changing the Patient](#6-changing-the-patient)).
+5. View the results for the updated patient.
 
 ## 4. Invoking `order-select`
 1. Navigate to the **`Rx View`** tab to simulate selecting orders (e.g., medications or tests) for a patient.
@@ -32,9 +39,19 @@ When you access the [CDS Hooks Sandbox](https://cdshooks-sandbox.org/), you’ll
 
 > **Note:** The `order-select` hook provides real-time decision support based on the orders being chosen by the clinician.
 
-### Example
+### CMS Price Check Scenario
 
-**TODO**
+1. Navigate to the **`Rx View`** tab.
+2. Select the cms-price-check (`https://sandbox-services.cds-hooks.org/cds-services/cms-price-check`) from the `select a service` dropdown located in the developer panel.
+3. Search for `Fentanyl 0.2 MG Sublingual Tablet` in the `Medication` form input.
+4. View the results. You should see something like the following:
+
+![Screenshot 2024-11-06 at 10 45 07 AM](https://github.com/user-attachments/assets/e60957fe-9fb5-43d7-9c60-4c53f0436e2d)
+
+5. Search for `12 HR Oxycodone Hydrochloride 10 MG Extended Release Oral Tablet [Oxycontin]` in the `Medication` form input.
+6. View the results. You should see a recommendation to order a generic alternative:
+
+![Screenshot 2024-11-06 at 11 07 01 AM](https://github.com/user-attachments/assets/ccdb4c53-5822-4856-a75f-33a84ded7946)
 
 ## 5. Invoking `order-sign`
 1. Navigate to the **`Rx Sign`** tab to simulate finalizing or signing an order for a patient.
@@ -42,9 +59,32 @@ When you access the [CDS Hooks Sandbox](https://cdshooks-sandbox.org/), you’ll
 
 > **Note:** The `order-sign` hook is used to offer relevant guidance just before the order is finalized.
 
-### Example
+### 2022 CDC Opioid Recommendation 10 - UDS Recommendation Scenario
 
-**TODO**
+1. Navigate to the **`Rx Sign`** tab.
+2. Configure the opioidcds-10-order-sign service (https://opioid-sandbox.cqframework.org/cdc/opioid-cds-r4/cds-service/cds-services/opioidcds-10-order-sign) by following the steps below.
+   - Add the CDS service (following the steps in [8. Adding CDS Services](#8-adding-cds-services)) with the following discovery URL: `https://opioid-sandbox.cqframework.org/cdc/opioid-cds-r4/cds-service/cds-services`.
+   - Change the FHIR server (following the steps in [7. Changing the FHIR Server](#7-changing-the-fhir-server)) with the following FHIR server URL: `https://opioid-sandbox.cqframework.org/cdc/opioid-cds-r4/ehr/fhir`
+   - Change the patient (follow the instructions listed in section [6. Changing the Patient](#6-changing-the-patient)) to `example-opioidcds`
+   - Alternatively, configure the CDS service, FHIR server, and patient by navigating to the following URL: `https://sandbox.cds-hooks.org/?fhirServiceUrl=https://opioid-sandbox.cqframework.org/cdc/opioid-cds-r4/ehr/fhir&serviceDiscoveryURL=https://opioid-sandbox.cqframework.org/cdc/opioid-cds-r4/cds-service/cds-services&patientId=example-opioidcds&screen=rx-sign`
+3. Ensure the opioidcds-10-order-sign service (https://opioid-sandbox.cqframework.org/cdc/opioid-cds-r4/cds-service/cds-services/opioidcds-10-order-sign) is selected from the `select a service` dropdown located in the developer panel.
+4. Search for `Oxycodone Hydrochloride 5 MG Oral Tablet` in the `Medication` form input.
+5. Enter a value greater than or equal to 28 in the `Supply Duration (Days)` form input.
+6. Click the `Sign Order` button.
+7. View the results. You should see something like the following:
+
+![Screenshot 2024-11-06 at 12 05 44 PM](https://github.com/user-attachments/assets/d5df110f-5021-4bbf-9f0e-a4ea0371ee08)
+
+### 2022 CDC Opioid Recommendation 10 - Unexpected Results Scenario
+
+1. Follow steps 1-3 of the previous scenario (UDS Recommendation).
+2. Change the patient (follow the instructions listed in section [6. Changing the Patient](#6-changing-the-patient)) to `example-rec-10-order-sign-illicit-POS-Cocaine-drugs`. 
+3. Search for `Oxycodone Hydrochloride 5 MG Oral Tablet` in the `Medication` form input.
+4. Enter a value greater than or equal to 28 in the `Supply Duration (Days)` form input.
+5. Click the `Sign Order` button.
+6. View the results. You should see something like the following:
+
+<img width="818" alt="Screenshot 2024-11-06 at 12 13 53 PM" src="https://github.com/user-attachments/assets/b9285847-f79c-4e4a-9ff0-4463eaa0b064">
 
 ## 6. Changing the Patient
 1. Select the **Change Patient** option from the settings menu (⚙️ icon at the top right).
