@@ -25,10 +25,10 @@ When you access the [CDS Hooks Sandbox](https://cdshooks-sandbox.org/), you’ll
 ### Patient Greeting Scenario
 
 1. Navigate to the **`Patient View`** tab.
-2. Select the patient-greeting service (`https://sandbox-services.cds-hooks.org/cds-services/patient-greeting`) from the `select a service` dropdown located in the developer panel.
+2. Select the patient-greeting service (`https://opioid-sandbox.cqframework.org/cdc/opioid-cds-r4/cds-service/cds-services/patient-greeting`) from the `select a service` dropdown located in the developer panel.
 3. View the results for the current patient. You should see something like the following:
 
-![Screenshot 2024-11-06 at 10 34 06 AM](https://github.com/user-attachments/assets/d00f4a2d-2148-4fa0-bc4a-70c7ba477f76)
+![Screenshot 2024-11-09 at 9 49 22 AM](https://github.com/user-attachments/assets/98adfd2a-201e-4872-8526-78346775f10c)
 
 4. Change the patient (follow the instructions listed in section [6. Changing the Patient](#6-changing-the-patient)).
 5. View the results for the updated patient.
@@ -42,16 +42,16 @@ When you access the [CDS Hooks Sandbox](https://cdshooks-sandbox.org/), you’ll
 ### CMS Price Check Scenario
 
 1. Navigate to the **`Rx View`** tab.
-2. Select the cms-price-check (`https://sandbox-services.cds-hooks.org/cds-services/cms-price-check`) from the `select a service` dropdown located in the developer panel.
-3. Search for `Fentanyl 0.2 MG Sublingual Tablet` in the `Medication` form input.
+2. Select the cms-price-check (`https://opioid-sandbox.cqframework.org/cdc/opioid-cds-r4/cds-service/cds-services/cms-price-check`) from the `select a service` dropdown located in the developer panel.
+3. Search for `Aspirin 65 MG Oral Tablet` in the `Medication` form input.
 4. View the results. You should see something like the following:
 
-![Screenshot 2024-11-06 at 10 45 07 AM](https://github.com/user-attachments/assets/e60957fe-9fb5-43d7-9c60-4c53f0436e2d)
+![Screenshot 2024-11-09 at 9 45 56 AM](https://github.com/user-attachments/assets/2ee32424-d5b4-4d57-8fa8-0632e5d22965)
 
 5. Search for `12 HR Oxycodone Hydrochloride 10 MG Extended Release Oral Tablet [Oxycontin]` in the `Medication` form input.
 6. View the results. You should see a recommendation to order a generic alternative:
 
-![Screenshot 2024-11-06 at 11 07 01 AM](https://github.com/user-attachments/assets/ccdb4c53-5822-4856-a75f-33a84ded7946)
+![Screenshot 2024-11-09 at 9 46 54 AM](https://github.com/user-attachments/assets/649cbd88-f79d-4771-b987-9e3e3e8aa0d6)
 
 ## 5. Invoking `order-sign`
 1. Navigate to the **`Rx Sign`** tab to simulate finalizing or signing an order for a patient.
@@ -66,7 +66,7 @@ When you access the [CDS Hooks Sandbox](https://cdshooks-sandbox.org/), you’ll
    - Add the CDS service (following the steps in [8. Adding CDS Services](#8-adding-cds-services)) with the following discovery URL: `https://opioid-sandbox.cqframework.org/cdc/opioid-cds-r4/cds-service/cds-services`.
    - Change the FHIR server (following the steps in [7. Changing the FHIR Server](#7-changing-the-fhir-server)) with the following FHIR server URL: `https://opioid-sandbox.cqframework.org/cdc/opioid-cds-r4/ehr/fhir`
    - Change the patient (follow the instructions listed in section [6. Changing the Patient](#6-changing-the-patient)) to `example-opioidcds`
-   - Alternatively, configure the CDS service, FHIR server, and patient by navigating to the following URL: `https://sandbox.cds-hooks.org/?fhirServiceUrl=https://opioid-sandbox.cqframework.org/cdc/opioid-cds-r4/ehr/fhir&serviceDiscoveryURL=https://opioid-sandbox.cqframework.org/cdc/opioid-cds-r4/cds-service/cds-services&patientId=example-opioidcds&screen=rx-sign`
+   - Alternatively, configure the CDS service, FHIR server, and patient by navigating to the following URL: `https://cdshooks-sandbox.org?fhirServiceUrl=https://opioid-sandbox.cqframework.org/cdc/opioid-cds-r4/ehr/fhir&serviceDiscoveryURL=https://opioid-sandbox.cqframework.org/cdc/opioid-cds-r4/cds-service/cds-services&patientId=example-opioidcds&screen=rx-sign`
 3. Ensure the opioidcds-10-order-sign service (https://opioid-sandbox.cqframework.org/cdc/opioid-cds-r4/cds-service/cds-services/opioidcds-10-order-sign) is selected from the `select a service` dropdown located in the developer panel.
 4. Search for `Oxycodone Hydrochloride 5 MG Oral Tablet` in the `Medication` form input.
 5. Enter a value greater than or equal to 28 in the `Supply Duration (Days)` form input.
